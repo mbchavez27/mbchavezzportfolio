@@ -1,5 +1,5 @@
 import ResearchWork from "../components/ResearchWork";
-import { papers } from "../data/papers.data";
+import { papers } from "../data/papers";
 import { groupByVenue } from "../domain/papers.domain";
 
 export default function ResearchWorkContainer() {

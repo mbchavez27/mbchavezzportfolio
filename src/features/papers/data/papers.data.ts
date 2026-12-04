@@ -2,8 +2,24 @@ import type { Paper, Venue } from "../domain/papers.domain";
 
 const ailric2026: Venue = { name: "AILRIC 2026" };
 const ieeeFmlds2026: Venue = { name: "IEEE FMLDS 2026" };
+const icicic2026: Venue = { name: "ICICIC 2026" };
 
-export const papers: readonly Paper[] = [
+/**
+ * What ORCID doesn't record about each paper: co-authors, a description, areas and how it was
+ * presented. ORCID decides which papers are listed (see ./papers.ts); a paper here is matched to its
+ * ORCID work by title. Offline, with no ORCID snapshot, this list is shown as it is.
+ */
+export const paperDetails: readonly Paper[] = [
+  {
+    title:
+      "Analyzing Cross-Cultural Audience Sentimental and Evaluative Dimensions in Korean Cinema Using Multilingual Transformers",
+    authors: "Chavez, M.B., Lee, H., Sadiarin Jr., E., Gonda, R., & Park, J.",
+    description: "",
+    areas: [],
+    venue: icicic2026,
+    presentation: "oral",
+    links: [],
+  },
   {
     title: "A Machine Proposed Human-Validated Taglish-English Parallel Corpus for E-Commerce Alignment Analysis",
     authors: "Chavez, M.B., Lee, H., Sadiarin Jr., E., & Gonda, R.",

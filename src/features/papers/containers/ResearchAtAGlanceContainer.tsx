@@ -1,5 +1,6 @@
 import AtAGlance, { Count } from "@/components/organisms/AtAGlance";
-import { papers, researchAreas, textSamplesAnalyzed } from "../data/papers.data";
+import { papers } from "../data/papers";
+import { researchAreas, textSamplesAnalyzed } from "../data/papers.data";
 import { summarizePapers } from "../domain/papers.domain";
 
 export default function ResearchAtAGlanceContainer() {

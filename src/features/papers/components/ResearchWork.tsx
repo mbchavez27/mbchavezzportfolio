@@ -4,7 +4,7 @@ import { splitAuthors, venueYear } from "../domain/citation";
 import type { Paper, VenueGroup } from "../domain/papers.domain";
 import PaperLinks from "./PaperLinks";
 
-const PRESENTATION_LABEL: Record<Paper["presentation"], string> = {
+const PRESENTATION_LABEL: Record<NonNullable<Paper["presentation"]>, string> = {
   oral: "Oral",
   "full-paper": "Full paper",
 };
@@ -36,11 +36,15 @@ export default function ResearchWork({ venueGroups }: { venueGroups: readonly Ve
               <EntryRow
                 key={paper.title}
                 position={i}
-                meta={<span className="uppercase">{PRESENTATION_LABEL[paper.presentation]}</span>}
+                meta={paper.presentation && <span className="uppercase">{PRESENTATION_LABEL[paper.presentation]}</span>}
               >
                 <Citation paper={paper} />
-                <p className="font-body font-light text-sm text-zinc-500 leading-relaxed mt-1.5">{paper.description}</p>
-                <p className="font-body font-light text-xs text-zinc-400 mt-2">Areas: {paper.areas.join(" · ")}</p>
+                {paper.description && (
+                  <p className="font-body font-light text-sm text-zinc-500 leading-relaxed mt-1.5">{paper.description}</p>
+                )}
+                {paper.areas.length > 0 && (
+                  <p className="font-body font-light text-xs text-zinc-400 mt-2">Areas: {paper.areas.join(" · ")}</p>
+                )}
                 <div className="mt-2">
                   <PaperLinks links={paper.links} />
                 </div>

@@ -13,7 +13,8 @@ export type Paper = {
   readonly description: string;
   readonly areas: readonly string[];
   readonly venue: Venue;
-  readonly presentation: "oral" | "full-paper";
+  /** How it was presented; unknown for an ORCID work with no local details. */
+  readonly presentation?: "oral" | "full-paper";
   readonly links: readonly PaperLink[];
 };
 
