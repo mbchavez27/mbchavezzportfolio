@@ -37,7 +37,7 @@ const query = `{
       nodes { stargazerCount languages(first: 10) { edges { size node { name } } } }
     }
     contributionsCollection {
-      contributionCalendar { totalContributions }
+      contributionCalendar { totalContributions weeks { contributionDays { contributionCount } } }
       totalCommitContributions
       totalPullRequestContributions
       totalPullRequestReviewContributions
@@ -91,6 +91,10 @@ const stats = {
     commits: contributions.totalCommitContributions,
     pullRequests: contributions.totalPullRequestContributions,
     reviews: contributions.totalPullRequestReviewContributions,
+    /** Contributions per week, oldest first, over the last year. */
+    weekly: contributions.contributionCalendar.weeks.map((week) =>
+      week.contributionDays.reduce((sum, day) => sum + day.contributionCount, 0),
+    ),
   },
   languages,
   repos,

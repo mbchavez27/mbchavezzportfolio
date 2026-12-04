@@ -15,6 +15,8 @@ export const gitHubStatsSchema = z.object({
     commits: z.number().int().nonnegative(),
     pullRequests: z.number().int().nonnegative(),
     reviews: z.number().int().nonnegative(),
+    /** Contributions per week, oldest first; empty in snapshots from before it was fetched. */
+    weekly: z.array(z.number().int().nonnegative()).default([]),
   }),
   /** Bytes of code per language, summed across the user's own public repos. */
   languages: z.record(z.string(), z.number().nonnegative()),
@@ -34,15 +36,19 @@ export type RepoActivity = { readonly stars: number; readonly lastPush: Date };
  */
 const NOT_PROGRAMMING = new Set(["Jupyter Notebook", "HTML", "CSS", "SCSS", "Roff", "Dockerfile", "Makefile", "CMake", "Mermaid", "TeX"]);
 
-/** The languages most of the code is written in, each with its share of all programming code, as a whole percent. */
-export function topLanguages(stats: GitHubStats, count = 3): readonly LanguageShare[] {
-  const code = Object.entries(stats.languages).filter(([name]) => !NOT_PROGRAMMING.has(name));
+/**
+ * The languages most of the code is written in, each with its share of all programming code as a
+ * whole percent, then "Other" for the rest, so the shares add up to 100.
+ */
+export function topLanguages(stats: GitHubStats, count = 4): readonly LanguageShare[] {
+  const code = Object.entries(stats.languages)
+    .filter(([name]) => !NOT_PROGRAMMING.has(name))
+    .toSorted(([, a], [, b]) => b - a);
   const total = code.reduce((sum, [, bytes]) => sum + bytes, 0);
   if (total === 0) return [];
-  return code
-    .toSorted(([, a], [, b]) => b - a)
-    .slice(0, count)
-    .map(([name, bytes]) => ({ name, share: Math.round((bytes / total) * 100) }));
+  const top = code.slice(0, count).map(([name, bytes]) => ({ name, share: Math.round((bytes / total) * 100) }));
+  const other = 100 - top.reduce((sum, language) => sum + language.share, 0);
+  return other > 0 ? [...top, { name: "Other", share: other }] : top;
 }
 
 /** Stars summed across a project's public repos, and the latest push to any of them; null when none are known. */
