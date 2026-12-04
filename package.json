@@ -4,7 +4,10 @@
   "version": "1.0.1",
   "type": "module",
   "scripts": {
+    "stats": "node scripts/fetch-github-stats.mjs",
+    "predev": "npm run stats",
     "dev": "vite",
+    "prebuild": "npm run stats",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings",

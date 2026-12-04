@@ -45,3 +45,6 @@ coverage/
 
 # Server build used only while prerendering
 dist-server/
+
+# GitHub stats fetched at build time (scripts/fetch-github-stats.mjs)
+src/features/projects/data/github-stats.generated.json

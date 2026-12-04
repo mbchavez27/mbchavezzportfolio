@@ -1,0 +1,8 @@
+{
+  "Pana Tools": ["dlsu-lscs/pana-tools-web", "dlsu-lscs/pana-tools-api"],
+  "La Salle Computer Society Website": ["dlsu-lscs/dlsu-lscs-website", "dlsu-lscs/LSCS_Website_CMS"],
+  "Annual Recruitment Week 2025 Website": ["dlsu-lscs/arw-2025-web"],
+  "Groupify": ["mbchavez27/groupify-web", "mbchavez27/groupify-api"],
+  "LEAP 2025 Website": ["dlsu-lscs/leap25-web"],
+  "LSCS Links": ["dlsu-lscs/lscs-links-web", "dlsu-lscs/lscs-links"]
+}
