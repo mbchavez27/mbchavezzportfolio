@@ -1,3 +1,4 @@
+import FigureRow from "@/components/molecules/FigureRow";
 import type { GitHubStats, LanguageShare } from "../domain/github.domain";
 
 const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -21,19 +22,7 @@ export function GitHubFigures({ stats }: { stats: GitHubStats }) {
     { value: user.publicRepos, label: "public repos", sub: `${format(user.stars)} stars` },
   ];
 
-  return (
-    <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-      {figures.map((figure) => (
-        <div key={figure.label} className="border-l border-primary/20 pl-4 flex flex-col">
-          <dt className={`${label} order-2`}>{figure.label}</dt>
-          <dd className="order-1 font-display font-semibold text-2xl md:text-3xl text-primary tabular-nums leading-none mb-1.5">
-            {format(figure.value)}
-          </dd>
-          {figure.sub && <dd className={`${meta} order-3 tabular-nums`}>{figure.sub}</dd>}
-        </div>
-      ))}
-    </dl>
-  );
+  return <FigureRow figures={figures} />;
 }
 
 /** A year of weekly contributions beside the language shares; nothing when neither is known. */
