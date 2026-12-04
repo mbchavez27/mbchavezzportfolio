@@ -10,7 +10,7 @@ const LG_COLUMNS: Record<number, string> = { 2: "lg:grid-cols-2", 3: "lg:grid-co
 export default function TechnicalStack({ categories }: { categories: readonly StackCategory[] }) {
   return (
     <section className="page-container pb-16">
-      <SectionHeading number="2" title="Technical Stack" />
+      <SectionHeading number="3" title="Technical Stack" />
 
       <div className={`grid grid-cols-1 sm:grid-cols-2 ${LG_COLUMNS[categories.length] ?? "lg:grid-cols-4"} gap-x-8 gap-y-8 border-t-2 border-zinc-900 border-b border-b-zinc-300 py-6`}>
         {categories.map((category, i) => (
