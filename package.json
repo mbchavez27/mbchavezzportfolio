@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "stats": "node scripts/fetch-github-stats.mjs",
-    "predev": "npm run stats",
+    "orcid": "node scripts/fetch-orcid-works.mjs",
+    "predev": "npm run stats && npm run orcid",
     "dev": "vite",
-    "prebuild": "npm run stats",
+    "prebuild": "npm run stats && npm run orcid",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "oxlint --deny-warnings",
