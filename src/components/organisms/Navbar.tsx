@@ -36,7 +36,7 @@ export default function Navbar({ dividerOpacity }: Props) {
               <NavAnchor
                 key={item.label}
                 link={item}
-                className="font-body relative text-sm font-light text-zinc-400 hover:text-white transition-colors duration-200 group"
+                className="font-body relative text-sm font-thin text-zinc-400 hover:text-white transition-colors duration-200 group"
               >
                 {item.label}
                 <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-primary group-hover:w-full transition-all duration-200" />
@@ -67,7 +67,7 @@ export default function Navbar({ dividerOpacity }: Props) {
               <div key={item.label} role="group" aria-labelledby={`${MOBILE_MENU_ID}-${item.label}`}>
                 <p
                   id={`${MOBILE_MENU_ID}-${item.label}`}
-                  className="font-body font-light text-xs tracking-widest uppercase text-zinc-600"
+                  className="font-body font-thin text-xs tracking-widest uppercase text-zinc-600"
                 >
                   {item.label}
                 </p>
@@ -77,7 +77,7 @@ export default function Navbar({ dividerOpacity }: Props) {
                       key={link.label}
                       link={link}
                       onNavigate={closeMenu}
-                      className="font-body text-sm font-light text-zinc-400 hover:text-white transition-colors duration-200"
+                      className="font-body text-sm font-thin text-zinc-400 hover:text-white transition-colors duration-200"
                     >
                       {link.label}
                     </NavAnchor>
@@ -89,7 +89,7 @@ export default function Navbar({ dividerOpacity }: Props) {
                 key={item.label}
                 link={item}
                 onNavigate={closeMenu}
-                className="font-body text-sm font-light text-zinc-400 hover:text-white transition-colors duration-200"
+                className="font-body text-sm font-thin text-zinc-400 hover:text-white transition-colors duration-200"
               >
                 {item.label}
               </NavAnchor>

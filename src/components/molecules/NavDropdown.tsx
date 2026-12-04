@@ -86,7 +86,7 @@ export default function NavDropdown({ group }: { group: NavGroup }) {
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={toggleOnClick}
-        className="font-body relative flex items-center gap-1 text-sm font-light text-zinc-400 hover:text-white aria-expanded:text-white transition-colors duration-200 cursor-pointer group"
+        className="font-body relative flex items-center gap-1 text-sm font-thin text-zinc-400 hover:text-white aria-expanded:text-white transition-colors duration-200 cursor-pointer group"
       >
         {group.label}
         <Plus size={12} strokeWidth={1.5} aria-hidden className={`transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`} />
@@ -121,7 +121,7 @@ export default function NavDropdown({ group }: { group: NavGroup }) {
                   <NavAnchor
                     link={link}
                     onNavigate={close}
-                    className="font-body group/item flex items-center gap-2 pl-4 pr-5 py-1.5 text-xs whitespace-nowrap font-light tracking-wide text-zinc-300 hover:text-white focus-visible:text-white transition-colors duration-200"
+                    className="font-body group/item flex items-center gap-2 pl-4 pr-5 py-1.5 text-xs whitespace-nowrap font-thin tracking-wide text-zinc-300 hover:text-white focus-visible:text-white transition-colors duration-200"
                   >
                     <span className="w-2 h-px bg-zinc-700 group-hover/item:w-3 group-hover/item:bg-primary group-focus-visible/item:w-3 group-focus-visible/item:bg-primary transition-all duration-200" />
                     {link.label}

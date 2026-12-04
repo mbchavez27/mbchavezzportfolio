@@ -58,13 +58,13 @@ Two variable fonts, self-hosted (`@fontsource-variable/*`):
 | Role | Family | Tailwind |
 |---|---|---|
 | Display (headings, titles, numbers) | **Bricolage Grotesque Variable** | `font-display` |
-| Body (everything else) | **Public Sans Variable** | `font-body` |
+| Body (everything else) | **Geist Variable** | `font-body` |
 | Code-ish accents (hero word field only) | `ui-monospace, SFMono-Regular, Menlo, monospace` | system |
 
 ```css
 @theme {
   --font-display: 'Bricolage Grotesque Variable', sans-serif;
-  --font-body: 'Public Sans Variable', sans-serif;
+  --font-body: 'Geist Variable', sans-serif;
 }
 ```
 
@@ -131,7 +131,7 @@ Use a fixed element, not `background-attachment: fixed`, because iOS Safari igno
 
 **Navbar.** `sticky top-0 z-50 bg-zinc-950`, `h-14`, inside `page-container`, with a 1px `bg-zinc-800` divider under it.
 - Wordmark: `font-display text-base font-semibold tracking-tight text-white`, with a maroon `@` prefix (`<span class="text-primary">@</span>handle`).
-- Links: `font-body text-sm font-light text-zinc-400 hover:text-white`, with a 1px `bg-primary` underline that grows from `w-0` to `w-full` on hover (`transition-all duration-200`).
+- Links: `font-body text-sm font-thin text-zinc-400 hover:text-white` (the navbar is the one place set in `font-thin`), with a 1px `bg-primary` underline that grows from `w-0` to `w-full` on hover (`transition-all duration-200`).
 - Mobile: a menu button opens a `border-t border-zinc-800` panel. Group labels are `text-xs tracking-widest uppercase text-zinc-600`, and nested links get an `border-l border-zinc-800 pl-3` indent.
 
 ---
@@ -348,7 +348,7 @@ Use a `usePrefersReducedMotion` that reports `false` on the server and during hy
 
 ## 9. Quick start for a new app
 
-1. Install Tailwind v4, `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/public-sans`.
+1. Install Tailwind v4, `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/geist`.
 2. Copy into your global CSS:
    - the colour tokens (§2)
    - the `@theme` fonts
