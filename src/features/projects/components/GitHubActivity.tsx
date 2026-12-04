@@ -1,12 +1,4 @@
-import { motion } from "motion/react";
-import SectionHeading from "@/components/molecules/SectionHeading";
-import { revealOnScroll } from "@/lib/motion";
 import type { GitHubStats, LanguageShare } from "../domain/github.domain";
-
-type Props = {
-  readonly stats: GitHubStats;
-  readonly languages: readonly LanguageShare[];
-};
 
 const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const format = (value: number) => value.toLocaleString("en-US");
@@ -19,8 +11,8 @@ const fill = (name: string, i: number) => (name === "Other" ? OTHER_FILL : (LANG
 const label = "font-body text-sm text-zinc-600 [font-variant:small-caps] tracking-wide";
 const meta = "font-body font-light text-xs text-zinc-400 tracking-wide";
 
-/** GitHub activity as a few quiet figures: a number row, a year of weekly contributions and a language bar. */
-export default function GitHubActivity({ stats, languages }: Props) {
+/** The headline GitHub numbers in a row of ruled columns. */
+export function GitHubFigures({ stats }: { stats: GitHubStats }) {
   const { user, contributions } = stats;
   const figures = [
     { value: contributions.total, label: "contributions", sub: "last 12 months" },
@@ -30,33 +22,39 @@ export default function GitHubActivity({ stats, languages }: Props) {
   ];
 
   return (
-    <section className="page-container pb-6">
-      <SectionHeading number="2" title="GitHub Activity" />
-
-      <motion.div {...revealOnScroll({ y: 12, duration: 0.45 })} className="border-t-2 border-zinc-900 border-b border-b-zinc-300 py-6">
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-          {figures.map((figure) => (
-            <div key={figure.label} className="border-l border-primary/20 pl-4 flex flex-col">
-              <dt className={`${label} order-2`}>{figure.label}</dt>
-              <dd className="order-1 font-display font-semibold text-2xl md:text-3xl text-primary tabular-nums leading-none mb-1.5">
-                {format(figure.value)}
-              </dd>
-              {figure.sub && <dd className={`${meta} order-3 tabular-nums`}>{figure.sub}</dd>}
-            </div>
-          ))}
-        </dl>
-
-        <div className="grid gap-8 md:grid-cols-2 mt-8">
-          {contributions.weekly.length > 1 && <WeeklySparkline weekly={contributions.weekly} />}
-          {languages.length > 0 && <LanguageBar languages={languages} />}
+    <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
+      {figures.map((figure) => (
+        <div key={figure.label} className="border-l border-primary/20 pl-4 flex flex-col">
+          <dt className={`${label} order-2`}>{figure.label}</dt>
+          <dd className="order-1 font-display font-semibold text-2xl md:text-3xl text-primary tabular-nums leading-none mb-1.5">
+            {format(figure.value)}
+          </dd>
+          {figure.sub && <dd className={`${meta} order-3 tabular-nums`}>{figure.sub}</dd>}
         </div>
-      </motion.div>
+      ))}
+    </dl>
+  );
+}
 
-      <p className={`${meta} text-right mt-2`}>
-        GitHub · since {new Date(user.createdAt).getUTCFullYear()} · {format(user.followers)} followers · as of{" "}
-        {day.format(new Date(stats.fetchedAt))}
-      </p>
-    </section>
+/** A year of weekly contributions beside the language shares; nothing when neither is known. */
+export function GitHubCharts({ stats, languages }: { stats: GitHubStats; languages: readonly LanguageShare[] }) {
+  const { weekly } = stats.contributions;
+  if (weekly.length < 2 && languages.length === 0) return null;
+  return (
+    <div className="grid gap-8 md:grid-cols-2">
+      {weekly.length > 1 && <WeeklySparkline weekly={weekly} />}
+      {languages.length > 0 && <LanguageBar languages={languages} />}
+    </div>
+  );
+}
+
+/** Where and when the GitHub numbers came from. */
+export function GitHubNote({ stats }: { stats: GitHubStats }) {
+  return (
+    <p className={`${meta} text-right mt-2`}>
+      GitHub · since {new Date(stats.user.createdAt).getUTCFullYear()} · {format(stats.user.followers)} followers · as of{" "}
+      {day.format(new Date(stats.fetchedAt))}
+    </p>
   );
 }
 
