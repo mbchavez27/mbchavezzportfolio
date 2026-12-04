@@ -62,9 +62,12 @@ npm install
 | ------------------- | --------------------------------------------------------------- |
 | `npm run dev`       | Start the dev server at http://localhost:5173                   |
 | `npm run typecheck` | Type-check the project with `tsc`                               |
+| `npm run stats`     | Refresh the Engineering page's GitHub numbers (runs before `dev` and `build`) |
 | `npm run build`     | Build for production into `dist/`                               |
 | `npm run preview`   | Serve the production build locally                              |
 | `npm run deploy`    | Build and deploy to Cloudflare Pages (needs `wrangler login`)   |
+
+`npm run stats` needs a token in `GH_STATS_TOKEN` or `GITHUB_TOKEN` (for example `GITHUB_TOKEN=$(gh auth token) npm run dev`). Without one it keeps the last snapshot in `src/features/projects/data/github-stats.generated.json` (gitignored), or, with none, the page leaves the GitHub numbers out.
 
 Restart `npm run dev` after installing or upgrading dependencies. Vite reloads config changes, but not packages that change on disk.
 
@@ -77,6 +80,7 @@ All content lives in each feature's `data/` folder. Most edits never touch compo
 | Work experience and education           | `src/features/experience/data/experience.data.ts`      |
 | Papers (stats update automatically)     | `src/features/papers/data/papers.data.ts`              |
 | Projects and the technical stack        | `src/features/projects/data/projects.data.ts`          |
+| Public repos behind each project        | `src/features/projects/data/project-repos.json`        |
 | Productions and capabilities            | `src/features/productions/data/productions.data.ts`    |
 | Home hero, hat cards, highlights, contact | `src/features/home/data/home.data.ts`                |
 | Navbar items and profile links          | `src/config/links.ts`                                  |
@@ -101,7 +105,7 @@ A missing or malformed header stops `npm run dev` and fails `npm run build` (and
 
 ### CI and dependency updates
 
-- GitHub Actions (`.github/workflows/ci.yml`) runs the typecheck and build on every push to `main` and on every pull request. On `main`, it then deploys to Cloudflare Pages through the `production` environment.
+- GitHub Actions (`.github/workflows/ci.yml`) runs the typecheck and build on every push to `main` and on every pull request. On `main`, it then deploys to Cloudflare Pages through the `production` environment. It also rebuilds and deploys daily at 06:00 Manila time, so the GitHub numbers stay fresh. An optional `GH_STATS_TOKEN` secret (a read-only personal token) counts private contributions too; otherwise the workflow's own token sees public activity only.
 - Publishing a GitHub release (`.github/workflows/release.yml`) builds the site into an nginx image and pushes it to `ghcr.io/mbchavez27/mbchavezzportfolio`.
 - Dependabot opens weekly PRs for npm packages and GitHub Actions.
 

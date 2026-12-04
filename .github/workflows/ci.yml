@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Rebuild daily so the Engineering page's GitHub numbers stay fresh (06:00 Manila).
+  schedule:
+    - cron: "0 22 * * *"
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -30,6 +34,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+        env:
+          # A PAT with read access also counts private contributions; the default token sees public data.
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
       - run: npm run smoke
 
       # The exact build that passed is what previews and production ship.
@@ -137,7 +144,7 @@ jobs:
   deploy:
     name: Deploy to Cloudflare Pages
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
