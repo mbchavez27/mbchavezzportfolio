@@ -74,14 +74,19 @@ function links(work: OrcidWork): readonly PaperLink[] {
 
 /** One ORCID work as a paper; every field comes from the ORCID record. */
 export function toPaper(work: OrcidWork): Paper {
-  const year = work["publication-date"]?.year?.value;
+  const date = work["publication-date"];
+  const year = date?.year?.value;
+  const month = date?.month?.value;
   const names = (work.contributors?.contributor ?? []).flatMap((contributor) => {
     const name = contributor["credit-name"]?.value;
     return name ? [citationName(name)] : [];
   });
+  const contributors = [...new Set(names)];
   return {
     title: work.title.title.value,
-    authors: joinAuthors([...new Set(names)]),
+    authors: joinAuthors(contributors),
+    contributors,
+    month: month ? Number(month) : null,
     description: work["short-description"]?.trim() ?? "",
     venue: { name: work["journal-title"]?.value ? shortVenue(work["journal-title"].value) : "Unpublished" },
     year: year ? Number(year) : null,
