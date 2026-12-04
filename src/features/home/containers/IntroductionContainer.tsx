@@ -11,7 +11,8 @@ const fieldWords: readonly string[] = [
   ...new Set([
     ...projects.map((project) => project.title),
     ...productions.map((production) => production.title),
-    ...papers.map((paper) => paper.venue.name),
+    // Short venue names only; a full conference name is too long for the field.
+    ...papers.map((paper) => paper.venue.name).filter((name) => name.length <= 24),
     ...researchAreas,
     ...projectFocus,
     ...productionDisciplines,

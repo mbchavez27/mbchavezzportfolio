@@ -7,20 +7,23 @@ export type PaperLink = {
   readonly href: string;
 };
 
+/** A paper as its ORCID record describes it (see ./orcid.domain.ts). */
 export type Paper = {
   readonly title: string;
+  /** Contributors in reference form, "Chavez, M.B., Lee, H., & Park, J."; empty when ORCID lists none. */
   readonly authors: string;
+  /** ORCID's short description; empty when there is none. */
   readonly description: string;
-  readonly areas: readonly string[];
   readonly venue: Venue;
-  /** How it was presented; unknown for an ORCID work with no local details. */
-  readonly presentation?: "oral" | "full-paper";
+  readonly year: number | null;
+  /** ORCID's work type as a label, such as "Conference paper". */
+  readonly type: string;
   readonly links: readonly PaperLink[];
 };
 
 export type PapersSummary = {
-  readonly accepted: number;
-  readonly oralPresentations: number;
+  readonly papers: number;
+  readonly venues: number;
 };
 
 export type VenueGroup = {
@@ -30,8 +33,8 @@ export type VenueGroup = {
 
 export function summarizePapers(papers: readonly Paper[]): PapersSummary {
   return {
-    accepted: papers.length,
-    oralPresentations: papers.filter((paper) => paper.presentation === "oral").length,
+    papers: papers.length,
+    venues: new Set(papers.map((paper) => paper.venue.name)).size,
   };
 }
 

@@ -1,15 +1,32 @@
-import { mergeWithOrcid, orcidSnapshotSchema } from "../domain/orcid.domain";
+import { useEffect, useState } from "react";
+import { fetchOrcidPapers, papersFromSnapshot } from "../domain/orcid.domain";
 import type { Paper } from "../domain/papers.domain";
-import { paperDetails } from "./papers.data";
 
-// A glob, not an import, so a missing snapshot (offline) is an empty match rather than a build or
-// type error; the page then lists the local papers as they are.
+// A glob, not an import, so a missing snapshot (built offline) is an empty match rather than a build
+// or type error.
 const snapshot = Object.values(
   import.meta.glob<unknown>("./orcid-works.generated.json", { eager: true, import: "default" }),
 )[0];
 
-const parsed = snapshot === undefined ? undefined : orcidSnapshotSchema.safeParse(snapshot);
-if (parsed && !parsed.success) console.warn("Ignoring a malformed ORCID snapshot:", parsed.error.message);
+/** The papers on ORCID when the site was built; what the prerendered page shows. */
+export const papers: readonly Paper[] = (snapshot === undefined ? null : papersFromSnapshot(snapshot)) ?? [];
 
-/** The papers to show: ORCID's list filled in with local details, or the local list without a snapshot. */
-export const papers: readonly Paper[] = parsed?.success ? mergeWithOrcid(parsed.data.works, paperDetails) : paperDetails;
+/**
+ * The papers on ORCID: the build's list first (so hydration matches the prerendered HTML), then
+ * ORCID's current list once the browser has fetched it, so a paper added on ORCID shows at once.
+ */
+export function usePapers(): readonly Paper[] {
+  const [current, setCurrent] = useState(papers);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchOrcidPapers(controller.signal)
+      .then((live) => {
+        if (live) setCurrent(live);
+      })
+      .catch(() => {
+        // Offline or ORCID is down: keep the build's list.
+      });
+    return () => controller.abort();
+  }, []);
+  return current;
+}

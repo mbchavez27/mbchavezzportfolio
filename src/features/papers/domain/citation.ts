@@ -7,8 +7,3 @@ export function splitAuthors(authors: string, owner: string = OWNER_AUTHOR) {
   if (at === -1) return { before: authors, owner: "", after: "" };
   return { before: authors.slice(0, at), owner, after: authors.slice(at + owner.length) };
 }
-
-/** The four-digit year in a venue name ("AILRIC 2026" → "2026"), or "n.d." when it has none. */
-export function venueYear(venueName: string): string {
-  return venueName.match(/\d{4}/)?.[0] ?? "n.d.";
-}
