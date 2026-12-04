@@ -12,6 +12,8 @@ type Props = {
   to?: string;
   /** One gray line under the title, such as a role and date. */
   meta?: string;
+  /** A second gray line under the meta, for figures such as a repo's stars and last push. */
+  detail?: string;
   /** A short description; past three lines it is clipped and opens on hover. */
   description?: string;
   /** Position in its grid, for the staggered reveal. */
@@ -24,7 +26,7 @@ export function FigureGrid({ children }: { children: ReactNode }) {
 }
 
 /** An image card: the linked title, an optional gray meta line and a short description. */
-export default function Figure({ image, title, to, meta, description, position = 0 }: Props) {
+export default function Figure({ image, title, to, meta, detail, description, position = 0 }: Props) {
   const img = (
     <img
       src={image}
@@ -63,8 +65,9 @@ export default function Figure({ image, title, to, meta, description, position =
             {meta}
           </p>
         )}
+        {detail && <p className="font-body text-xs text-zinc-400 mt-0.5 tabular-nums">{detail}</p>}
         {description && (
-          <ExpandableText className={`font-body font-light text-sm text-zinc-500 leading-relaxed ${meta ? "mt-1.5" : "mt-1"}`}>
+          <ExpandableText className={`font-body font-light text-sm text-zinc-500 leading-relaxed ${meta || detail ? "mt-1.5" : "mt-1"}`}>
             {description}
           </ExpandableText>
         )}
