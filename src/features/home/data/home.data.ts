@@ -46,7 +46,18 @@ const linkedin: ContactLink = {
   href: profileLinks.linkedin,
   Icon: Linkedin,
 };
-const resume: ContactLink = { label: "Resume", value: "View full CV", href: profileLinks.resume, Icon: FileText };
+const researchCv: ContactLink = {
+  label: "Research CV",
+  value: "animo.li/mbchavez-cv-researcher",
+  href: profileLinks.researchCv,
+  Icon: FileText,
+};
+const engineeringCv: ContactLink = {
+  label: "SWE CV",
+  value: "animo.li/mbchavez-cv-swe",
+  href: profileLinks.engineeringCv,
+  Icon: FileText,
+};
 const email: ContactLink = {
   label: "Email",
   value: profileLinks.email,
@@ -54,8 +65,8 @@ const email: ContactLink = {
   Icon: Mail,
 };
 
-export const socialLinks: readonly ContactLink[] = [github, linkedin, resume];
-export const contactLinks: readonly ContactLink[] = [email, linkedin, github, resume];
+export const socialLinks: readonly ContactLink[] = [github, linkedin, researchCv, engineeringCv];
+export const contactLinks: readonly ContactLink[] = [email, linkedin, github, researchCv, engineeringCv];
 
 export const correspondent: Correspondent = {
   name: "Max Benedict Chavez",

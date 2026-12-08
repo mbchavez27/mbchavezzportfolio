@@ -30,7 +30,7 @@ export default function Contact({ correspondent, items }: Props) {
             <p className="font-body font-light text-sm text-zinc-500">{correspondent.location}</p>
           </address>
 
-          <dl className="grid grid-cols-[5.5rem_1fr] gap-x-4 gap-y-1.5">
+          <dl className="grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-1.5">
             {items.map((link) => (
               <div key={link.label} className="contents">
                 <dt className="font-body text-sm text-zinc-500 [font-variant:small-caps] tracking-wide">

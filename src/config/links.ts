@@ -2,7 +2,8 @@ export const profileLinks = {
   email: "maxbenedict.chavez@gmail.com",
   github: "https://github.com/mbchavez27",
   linkedin: "https://linkedin.com/in/mbchavezz",
-  resume: "https://animo.li/mbchavez-resume",
+  researchCv: "https://animo.li/mbchavez-cv-researcher",
+  engineeringCv: "https://animo.li/mbchavez-cv-swe",
 } as const;
 
 export type NavLink =
@@ -25,5 +26,12 @@ export const navItems: readonly NavItem[] = [
     ],
   },
   { kind: "internal", label: "Logs", to: "/logs" },
-  { kind: "external", label: "Resume", href: profileLinks.resume },
+  {
+    kind: "group",
+    label: "Resume",
+    links: [
+      { kind: "external", label: "Research CV", href: profileLinks.researchCv },
+      { kind: "external", label: "Engineering CV", href: profileLinks.engineeringCv },
+    ],
+  },
 ];
