@@ -3,10 +3,11 @@ import DarkBand from "@/components/molecules/DarkBand";
 import { ageOn } from "@/lib/format";
 import { drawRule, revealOnLoad, settleOnLoad } from "@/lib/motion";
 import { useNow } from "@/lib/now";
+import CvLinks from "./CvLinks";
 import GlitchPortrait from "./GlitchPortrait";
 import RotatingRoles from "./RotatingRoles";
 import WordField from "./WordField";
-import type { CallToAction, ContactLink } from "../domain/home.domain";
+import type { CallToAction, ContactLink, CvVariant } from "../domain/home.domain";
 
 const BIRTH_DATE = new Date(2005, 3, 23); // April 23, 2005 (months are 0-based)
 
@@ -15,11 +16,12 @@ type Props = {
   hoverPortraitSrc: string;
   callToAction: CallToAction;
   socialLinks: readonly ContactLink[];
+  cvLinks: readonly CvVariant[];
   /** The vocabulary drifting behind the hero. */
   fieldWords: readonly string[];
 };
 
-export default function Introduction({ portraitSrc, hoverPortraitSrc, callToAction, socialLinks, fieldWords }: Props) {
+export default function Introduction({ portraitSrc, hoverPortraitSrc, callToAction, socialLinks, cvLinks, fieldWords }: Props) {
   const age = ageOn(BIRTH_DATE, useNow());
 
   return (
@@ -81,6 +83,7 @@ export default function Introduction({ portraitSrc, hoverPortraitSrc, callToActi
               <span className="font-body font-light text-sm tracking-wide">{label}</span>
             </a>
           ))}
+          <CvLinks variants={cvLinks} />
         </div>
       </div>
     </DarkBand>

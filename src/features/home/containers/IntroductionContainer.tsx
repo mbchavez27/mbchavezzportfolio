@@ -4,7 +4,7 @@ import { papers, researchAreas } from "@/features/papers";
 import { productionDisciplines, productions } from "@/features/productions";
 import { projectFocus, projects } from "@/features/projects";
 import Introduction from "../components/Introduction";
-import { heroCallToAction, socialLinks } from "../data/home.data";
+import { heroCallToAction, heroCvLinks, socialLinks } from "../data/home.data";
 
 /** Only terms from your own work: what you built, produced, published and study. */
 const fieldWords: readonly string[] = [
@@ -26,6 +26,7 @@ export default function IntroductionContainer() {
       hoverPortraitSrc={portraitBackImg}
       callToAction={heroCallToAction}
       socialLinks={socialLinks}
+      cvLinks={heroCvLinks}
       fieldWords={fieldWords}
     />
   );

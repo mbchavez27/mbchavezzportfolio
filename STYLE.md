@@ -281,6 +281,7 @@ The one place the site performs. It's a dark band (`bg-zinc-950`, `min-h-[calc(1
 4. **A drawn rule:** 1px `bg-primary` that grows from 0 to 32px.
 5. **Name** in `uppercase tracking-[0.18em] text-zinc-400`.
 6. **Links:** an icon plus light `text-sm` label in `zinc-400 → white`.
+   - The CVs share one entry: `CV  research / engineering`. Hovering or focusing a variant decodes its name again in place over 450ms, using the role line's glyphs, and shows a small maroon `↗` as a superscript. The text keeps its width, so the row never shifts.
 
 **Word field (the backdrop of the hero).**
 - **What it shows:**

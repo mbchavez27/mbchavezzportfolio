@@ -4,7 +4,7 @@ import aiResearcherImg from "@/assets/home/ai-researcher.webp";
 import softwareEngineerImg from "@/assets/home/software-engineer.webp";
 import technicalOperatorImg from "@/assets/home/technical-operator.webp";
 import { profileLinks } from "@/config/links";
-import type { CallToAction, ContactLink, Correspondent, Hat, Highlight } from "../domain/home.domain";
+import type { CallToAction, ContactLink, Correspondent, CvVariant, Hat, Highlight } from "../domain/home.domain";
 
 export const heroCallToAction: CallToAction = {
   label: "View my experience",
@@ -65,7 +65,12 @@ const email: ContactLink = {
   Icon: Mail,
 };
 
-export const socialLinks: readonly ContactLink[] = [github, linkedin, researchCv, engineeringCv];
+export const socialLinks: readonly ContactLink[] = [github, linkedin];
+
+export const heroCvLinks: readonly CvVariant[] = [
+  { name: "research", label: "Research CV", href: profileLinks.researchCv },
+  { name: "engineering", label: "Engineering CV", href: profileLinks.engineeringCv },
+];
 export const contactLinks: readonly ContactLink[] = [email, linkedin, github, researchCv, engineeringCv];
 
 export const correspondent: Correspondent = {

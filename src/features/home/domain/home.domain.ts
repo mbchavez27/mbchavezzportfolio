@@ -29,6 +29,13 @@ export type Correspondent = {
   readonly location: string;
 };
 
+/** One of the CVs offered in the hero: its short name ("research"), full label and where it lives. */
+export type CvVariant = {
+  readonly name: string;
+  readonly label: string;
+  readonly href: string;
+};
+
 export type ContactLink = {
   readonly label: string;
   readonly value: string;
