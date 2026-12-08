@@ -1,10 +1,10 @@
-import { Link } from "react-router";
 import DarkBand from "@/components/molecules/DarkBand";
 import { ageOn } from "@/lib/format";
 import { drawRule, revealOnLoad, settleOnLoad } from "@/lib/motion";
 import { useNow } from "@/lib/now";
 import CvLinks from "./CvLinks";
 import GlitchPortrait from "./GlitchPortrait";
+import HeroLink from "./HeroLink";
 import RotatingRoles from "./RotatingRoles";
 import WordField from "./WordField";
 import type { CallToAction, ContactLink, CvVariant } from "../domain/home.domain";
@@ -64,24 +64,9 @@ export default function Introduction({ portraitSrc, hoverPortraitSrc, callToActi
         </p>
 
         <div {...revealOnLoad({ delay: 0.75, duration: 0.5 })} className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          <Link
-            to={callToAction.to}
-            className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors duration-200"
-          >
-            <callToAction.Icon size={14} />
-            <span className="font-body font-light text-sm tracking-wide">{callToAction.label}</span>
-          </Link>
+          <HeroLink label={callToAction.label} to={callToAction.to} icon={<callToAction.Icon size={14} aria-hidden />} />
           {socialLinks.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors duration-200"
-            >
-              <Icon size={14} />
-              <span className="font-body font-light text-sm tracking-wide">{label}</span>
-            </a>
+            <HeroLink key={label} label={label} href={href} icon={<Icon size={14} aria-hidden />} />
           ))}
           <CvLinks variants={cvLinks} />
         </div>
