@@ -18,13 +18,15 @@ export const positions: readonly Position[] = [
     tenure: { start: yearMonth(2026, 2) },
     location: "Manila, NCR, Philippines · Hybrid",
     highlights: [
-      "Developed and evaluated NLP models for sentiment analysis, emotion detection, and multilingual/code-switched text, leveraging machine learning, transformer architectures, and LLMs across datasets containing 56,000+ reviews and 62,000+ sentences.",
-      "Co-authored 3 accepted conference papers, contributing to research design, methodology development, model evaluation, statistical analysis, and manuscript preparation, resulting in 2 oral presentations and 1 accepted full paper.",
+      "Developed and evaluated NLP models for sentiment analysis, emotion detection, and multilingual/code-switched text, applying transformer architectures and LLMs to 56,000+ reviews and 62,000+ sentences across English, Korean, and Taglish–English data.",
+      "Co-authored 4 accepted conference papers, presenting 3 orally, and contributing to research design, methodology, model evaluation, statistical analysis, and manuscript preparation.",
     ],
     skills: [
       "Large Language Models (LLMs)",
       "Transformer-based Models",
       "Natural Language Processing (NLP)",
+      "Machine Translation",
+      "Text Mining",
     ],
   },
   {
