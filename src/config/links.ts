@@ -1,7 +1,7 @@
 export const profileLinks = {
-  email: "maxbenedict.chavez@gmail.com",
+  email: "maxbenedictchavez@gmail.com",
   github: "https://github.com/mbchavez27",
-  linkedin: "https://linkedin.com/in/mbchavezz",
+  linkedin: "https://linkedin.com/in/mbchavez",
   researchCv: "https://animo.li/mbchavez-cv-researcher",
   engineeringCv: "https://animo.li/mbchavez-cv-swe",
 } as const;

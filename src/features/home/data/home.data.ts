@@ -42,7 +42,7 @@ export const selectedWork: readonly Highlight[] = [
 const github: ContactLink = { label: "GitHub", value: "github.com/mbchavez27", href: profileLinks.github, Icon: Github };
 const linkedin: ContactLink = {
   label: "LinkedIn",
-  value: "linkedin.com/in/mbchavezz",
+  value: "linkedin.com/in/mbchavez",
   href: profileLinks.linkedin,
   Icon: Linkedin,
 };
