@@ -15,13 +15,13 @@ export const heroCallToAction: CallToAction = {
 export const hats: readonly Hat[] = [
   {
     role: "AI Researcher",
-    description: "Computational social science, LLMs, machine translation and text mining.",
+    description: "Computational social science, code-switched and low-resource NLP, and machine translation.",
     image: aiResearcherImg,
     to: "/papers",
   },
   {
     role: "Software Engineer",
-    description: "Scalable systems in TypeScript, Python and Java, from ING Hubs to LSCS.",
+    description: "Scalable web systems and DevOps in TypeScript and Python, from ING Hubs to LSCS.",
     image: softwareEngineerImg,
     to: "/projects",
   },

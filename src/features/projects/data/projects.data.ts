@@ -8,7 +8,7 @@ import type { Project, StackCategory } from "../domain/projects.domain";
 
 export const projectDomains: readonly string[] = ["Frontend", "Backend", "Artificial Intelligence"];
 
-export const projectFocus: readonly string[] = ["Scalable Systems", "TypeScript", "Python", "Java"];
+export const projectFocus: readonly string[] = ["Scalable Systems", "TypeScript", "Python", "DevOps"];
 
 export const projects: readonly Project[] = [
   {
@@ -78,6 +78,9 @@ export const stackCategories: readonly StackCategory[] = [
       "Next.js",
       "Express.js",
       "Docker",
+      "Kubernetes",
+      "Terraform",
+      "Backstage (Forge)",
       "Google Cloud Platform (GCP)",
       "CI/CD",
     ],
@@ -102,10 +105,12 @@ export const stackCategories: readonly StackCategory[] = [
       "Large Language Models (LLMs)",
       "Machine Translation",
       "Text Mining",
-      "Multilingual NLP",
+      "Multilingual & Code-Switched NLP",
       "Low-Resource NLP",
+      "Parallel Corpus Alignment",
       "Sentiment Analysis",
       "Emotion Detection",
+      "Social Network Analysis",
     ],
   },
 ];

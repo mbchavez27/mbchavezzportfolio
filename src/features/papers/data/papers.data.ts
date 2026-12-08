@@ -2,7 +2,8 @@
 
 export const researchAreas: readonly string[] = [
   "Computational Social Science",
-  "Large Language Models (LLMs)",
+  "Multilingual & Code-Switched NLP",
+  "Low-Resource NLP",
   "Machine Translation",
-  "Text Mining",
+  "Sentiment Analysis",
 ];
