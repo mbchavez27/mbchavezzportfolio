@@ -133,7 +133,7 @@ jobs:
           wranglerVersion: 4.160.0
           command: pages deploy dist --project-name mbchavezz --branch ${{ github.head_ref }}
 
-      - uses: marocchino/sticky-pull-request-comment@v3
+      - uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: preview
           message: |
